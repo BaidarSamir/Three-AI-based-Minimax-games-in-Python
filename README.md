@@ -85,10 +85,7 @@ python -m unittest discover tests
 MIT License - Feel free to use and modify the code
 
 ## Contributors
-
-- Main Developer: [Your Name]
-- Project Supervisor: [Supervisor Name]
-
+- Main Developer: Baidar Samir
 ## Acknowledgments
 
 - Based on classic board game implementations
