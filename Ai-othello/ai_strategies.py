@@ -223,7 +223,6 @@ class MediumAI(AI):
         valid = game.get_valid_moves()
         if not valid:
             self.thinking_time = time.time() - t0
-            print(f"[Medium AI] Profondeur max atteinte: {self.depth_reached}")
             return None
 
         best_mv, best_score = None, -math.inf
@@ -236,7 +235,6 @@ class MediumAI(AI):
                 best_score, best_mv = score, mv
 
         self.thinking_time = time.time() - t0
-        print(f"[Medium AI] Profondeur max atteinte: {self.depth_reached}")
         return best_mv
 #  IA Difficile (approfondissement itératif jusquà 6 , limite de temps (10s), table de transposition)
 class HardAI(AI):
@@ -313,8 +311,10 @@ class HardAI(AI):
         t0 = time.time()
         self.depth_reached = 0
         valid = game.get_valid_moves()
-        if not valid: print(f"[Hard AI] Profondeur max atteinte: {self.depth_reached}"); return None
-        if len(valid) == 1: print(f"[Hard AI] Profondeur max atteinte: {self.depth_reached}"); return valid[0]
+        if not valid:
+            return None
+        if len(valid) == 1:
+            return valid[0]
 
         self.transposition_table = {}; self.killer_moves = {}; self.history_table = {}
         best_mv, best_score = None, -math.inf
@@ -330,5 +330,4 @@ class HardAI(AI):
                 if val > score: move, score = mv, val
             if move: best_mv, best_score = move, score; self.depth_reached = d
             if best_score > 9000: break
-        print(f"[Hard AI] Profondeur max atteinte: {self.depth_reached}") # affiche la profondeur max atteinte pour chaque coup
         return best_mv

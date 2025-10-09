@@ -60,6 +60,8 @@ class SmallBoard:
         for row in self.board:
             rows.append(" ".join(row))
         return "\n".join(rows)
+
+
 class UltimateTicTacToe:
     def __init__(self):
         self.reset()
@@ -207,26 +209,48 @@ class UltimateTicTacToe:
         return new_game
 
     def print_board(self):
-        # Build a combined string to display the 9 small boards.
+        # Build a combined string to display the 9 small boards with better formatting
         lines = []
         for big_row in range(3):
+            # Print each row of cells within the small boards
             for small_row in range(3):
                 line = ""
                 for big_col in range(3):
                     board = self.boards[big_row][big_col]
                     row_cells = board.board[small_row]
-                    line += " " + "|".join(row_cells) + " "
+                    # Format each cell in the small board
+                    line += " " + " | ".join(row_cells) + " "
                     if big_col < 2:
-                        line += "||"
+                        line += " ║ "  # Thick separator between big boards
                 lines.append(line)
+                
+                # Add horizontal separator within small boards (but not after last row)
+                if small_row < 2:
+                    separator = ""
+                    for big_col in range(3):
+                        separator += "───┼───┼───"
+                        if big_col < 2:
+                            separator += " ║ "
+                    lines.append(separator)
+            
+            # Add thick horizontal separator between big board rows
             if big_row < 2:
-                lines.append("=" * len(line))
+                thick_sep = ""
+                for big_col in range(3):
+                    thick_sep += "═══════════"
+                    if big_col < 2:
+                        thick_sep += "═╬═"
+                lines.append(thick_sep)
+        
         print("\n".join(lines))
+        print()  # Empty line for spacing
         if self.active_board is None:
-            print("Next move: Any board")
+            print("Next move: Any available board")
         else:
-            print(f"Next move must be played in board at position {self.active_board}")
+            print(f"Next move must be in board ({self.active_board[0]}, {self.active_board[1]})")
         print(f"Current player: {self.current_player}")
+
+
 def human_vs_human():
     game = UltimateTicTacToe()
     while not game.game_over:
@@ -250,8 +274,9 @@ def human_vs_human():
         print(f"Player {winner} wins!")
     else:
         print("It's a draw!")
-def human_vs_ai(ai):
 
+
+def human_vs_ai(ai):
     game = UltimateTicTacToe()
     human_player = 'X'  # Human plays X
     ai_player = 'O'

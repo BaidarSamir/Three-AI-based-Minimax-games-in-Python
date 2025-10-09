@@ -60,7 +60,7 @@ Three-AI-based-Minimax-games-in-Python/
 
 ## Technical Details
 
-- Language: Python 3.x
+- Language: Python 3.10
 - GUI Framework: Tkinter
 - AI Algorithm: Minimax with α-β pruning
 - Platform: Windows/Linux/MacOS
